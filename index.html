@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas · 粒子圣诞树</title>
+    <meta name="description" content="一棵会发光的粒子圣诞树：挂上你的照片，写一句祝福，送给重要的人。">
+    <meta name="theme-color" content="#06120d">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Merry Christmas · 粒子圣诞树">
+    <meta property="og:description" content="挥挥手就能让这棵树炸裂成星云，还能把你的照片挂上去。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+SC:wght@500;600&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+            "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="vignette"></div>
+    <div id="loader"><div class="spinner"></div><div class="loader-text">Lighting the tree</div></div>
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <header class="title-block">
+            <div class="title-rule"><span></span><i>✦</i><span></span></div>
+            <h1 id="tree-title">Merry Christmas</h1>
+            <p id="tree-sub" hidden></p>
+            <p id="tree-from" hidden></p>
+        </header>
+
+        <div class="controls-wrapper">
+            <div class="btn-group">
+                <label class="upload-btn">照片<input type="file" id="file-input" multiple accept="image/*"></label>
+                <label class="upload-btn">文件夹<input type="file" id="folder-input" webkitdirectory directory multiple></label>
+                <button class="upload-btn" id="save-btn" type="button">存图</button>
+                <button class="upload-btn" id="maker-toggle" type="button">制作台</button>
+                <button class="upload-btn ghost" id="help-btn" type="button">手势</button>
+            </div>
+            <p class="hint-text">拖拽旋转 · 滚轮缩放 · H 隐藏界面</p>
+        </div>
+    </div>
+
+    <aside id="maker" aria-label="制作台">
+        <div class="maker-head">
+            <div><h2>制作台</h2><p>写祝福，换照片，挑一个色调</p></div>
+            <button id="mk-close" type="button" aria-label="关闭">×</button>
+        </div>
+        <label class="field"><span>主标题</span><input id="mk-title" maxlength="40" autocomplete="off"></label>
+        <label class="field"><span>祝福语</span><input id="mk-sub" maxlength="60" autocomplete="off" placeholder="把这棵树和满天星光送给你"></label>
+        <label class="field"><span>署名</span><input id="mk-from" maxlength="24" autocomplete="off" placeholder="你的名字"></label>
+        <div class="field"><span>模板</span><div class="chip-row" id="mk-templates"></div></div>
+        <div class="field"><span>色调</span><div class="chip-row" id="mk-themes"></div></div>
+        <label class="check"><input type="checkbox" id="mk-replace" checked> 上传新照片时，先清空原来的</label>
+        <div class="maker-actions">
+            <button class="upload-btn solid" id="mk-apply" type="button">应用色调</button>
+            <button class="upload-btn" id="mk-copy" type="button">复制定制链接</button>
+        </div>
+        <div class="maker-actions">
+            <button class="upload-btn" id="mk-record" type="button">录屏模式</button>
+            <button class="upload-btn ghost" id="mk-clear" type="button">清空照片</button>
+        </div>
+        <p class="maker-note">链接能带走文字和色调；照片只在你这台设备上，交付录屏或存图时用。录屏模式会自动循环聚树 → 散开 → 看照片，并隐藏所有界面。</p>
+    </aside>
+
+    <div id="onboarding" hidden>
+        <div class="onboarding-card">
+            <h2>用手势控制这棵树</h2>
+            <ul class="gesture-list">
+                <li><span class="gesture-emoji">✊</span><strong>握拳</strong><span>粒子聚合成圣诞树</span></li>
+                <li><span class="gesture-emoji">🖐️</span><strong>张开手掌</strong><span>炸裂成星云，左右移动转动视角</span></li>
+                <li><span class="gesture-emoji">🤏</span><strong>捏合手指</strong><span>随机抓一张照片放大到眼前</span></li>
+            </ul>
+            <p class="onboarding-note">没有摄像头也能玩：拖拽旋转、滚轮缩放，<kbd>T</kbd> / <kbd>S</kbd> 切换形态。</p>
+            <button class="upload-btn onboarding-start" id="onboarding-close" type="button">开始</button>
+        </div>
+    </div>
+
+    <div id="webcam-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+        <div id="debug-info">—</div>
+        <div id="status-info">Initializing…</div>
+    </div>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
