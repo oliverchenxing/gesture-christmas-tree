@@ -419,3 +419,49 @@ h1{font-family:"Noto Serif SC",serif;font-weight:600;font-size:clamp(26px,4.6vw,
 .field input:focus{border-color:var(--ink)}
 .hint-text{color:color-mix(in srgb,var(--ink) 35%,transparent)}
 @media(max-width:720px){.side-note{display:none}}
+
+/* ===== 仪式模式 ===== */
+body.ritual-active #ui-layer,body.ritual-active #webcam-wrapper,body.ritual-active #onboarding{opacity:0;pointer-events:none;visibility:hidden}
+body.revealed .title-block{animation:bless-in 1.6s ease both}
+@keyframes bless-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#package{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(5,8,10,.45);backdrop-filter:blur(3px)}
+#package[hidden]{display:none}
+.package-card{width:min(300px,80vw);padding:34px 26px 26px;text-align:center;background:linear-gradient(165deg,#274435,#17301f 70%);border-radius:10px;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55);color:#eef3f1;font-family:"Noto Serif SC",serif;transition:transform .65s ease,opacity .65s ease}
+#package.torn .package-card{transform:rotate(-4deg) translateY(30px) scale(.92);opacity:0}
+.package-brand{font-size:10px;letter-spacing:.34em;color:#f0b49a;margin:0 0 14px}
+.package-card h3{margin:0;font-size:30px;letter-spacing:.42em;text-indent:.42em;font-weight:600}
+.package-sub{margin:10px 0 0;font-size:12.5px;letter-spacing:.2em;color:rgba(238,243,241,.65)}
+.package-tree{font-size:30px;color:#f2d060;margin:20px 0 6px}
+.package-note{font-size:13px;line-height:1.9;color:rgba(238,243,241,.85);margin:8px 0}
+.package-safe{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.14em;color:#f3cdd3;border:1px solid rgba(243,205,211,.4);padding:3px 10px;border-radius:999px}
+#rain{position:absolute;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#rain[hidden]{display:none}
+#rain span{position:absolute;top:-4%;width:2px;height:44px;border-radius:2px;background:linear-gradient(to bottom,transparent,#9fc8e8);animation:rainfall .9s linear infinite}
+@keyframes rainfall{to{transform:translateY(108vh)}}
+#ritual{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:75;width:min(430px,92vw)}
+#ritual[hidden]{display:none}
+.ritual-card{background:rgba(10,14,16,.72);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:14px;backdrop-filter:blur(14px);padding:20px 22px 16px;text-align:center;color:var(--ink);font-family:"Noto Serif SC",serif}
+#ritual-label{margin:0;font-size:11px;letter-spacing:.34em;color:color-mix(in srgb,var(--ink) 60%,transparent)}
+#ritual-desc{margin:9px 0 0;font-size:15.5px;line-height:1.7}
+#ritual-hour{margin:8px 0 0;font-size:12.5px;letter-spacing:.18em;color:#9fc8e8}
+#ritual-action{margin-top:15px;background:var(--ink);color:var(--bg-2);border:none;border-radius:999px;padding:11px 34px;font-family:"Noto Serif SC",serif;font-size:14.5px;letter-spacing:.12em;cursor:pointer}
+#ritual-action[hidden]{display:none}
+#ritual-deco{margin-top:13px;display:flex;gap:8px;justify-content:center}
+#ritual-deco[hidden]{display:none}
+#ritual-deco button{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);border-radius:999px;padding:7px 15px;font-family:"Noto Serif SC",serif;font-size:12.5px;cursor:pointer}
+#ritual-deco button.on{background:color-mix(in srgb,var(--ink) 18%,transparent);border-color:var(--ink)}
+.ritual-foot{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
+#ritual-dots{display:flex;gap:6px}
+#ritual-dots .dot{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--ink) 25%,transparent)}
+#ritual-dots .dot.on{background:var(--ink)}
+#ritual-skip{background:none;border:none;color:color-mix(in srgb,var(--ink) 45%,transparent);font-family:"Noto Serif SC",serif;font-size:12px;cursor:pointer;letter-spacing:.1em}
+#blessing{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);z-index:76;width:min(430px,92vw)}
+#blessing[hidden]{display:none}
+.blessing-card{background:rgba(10,14,16,.66);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:14px;backdrop-filter:blur(14px);padding:24px 22px;text-align:center;color:var(--ink);font-family:"Noto Serif SC",serif;animation:bless-in 1.2s ease both}
+.bless-kicker{margin:0;font-size:11px;letter-spacing:.4em;color:color-mix(in srgb,var(--ink) 60%,transparent)}
+.bless-title{margin:10px 0 0;font-size:27px;letter-spacing:.3em;text-indent:.3em;font-weight:600}
+.bless-sub{margin:9px 0 0;font-size:14.5px;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.bless-from{margin:7px 0 0;font-size:12.5px;letter-spacing:.2em;color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.bless-actions{margin-top:16px;display:flex;gap:8px;justify-content:center}
+.bless-actions button{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);color:var(--ink);border-radius:999px;padding:8px 20px;font-family:"Noto Serif SC",serif;font-size:13px;cursor:pointer}
+.bless-actions button:first-child{background:var(--ink);color:var(--bg-2)}
