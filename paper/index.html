@@ -317,11 +317,17 @@ function sceneTree(withSachet){
   if(withSachet)drawSachet();
   return tree;
 }
-function drawCrystalsOn(tree){const f=tree._f;const holder=grp({},f);/* crystals in tree-local coords */
-  const n=Math.floor(clusters.length*growth);
-  for(let i=0;i<n;i++){const c=clusters[i];const g=grp({transform:`translate(${c.x} ${c.y})`,class:(growth>=1||i>n-3)?'pop':''},holder);
+let crystalGroups=[];
+function drawCrystalsOn(tree){const f=tree._f;const holder=grp({},f);crystalGroups=[];
+  clusters.forEach((c,i)=>{const g=grp({transform:`translate(${c.x} ${c.y})`},holder);
     for(let j=0;j<11;j++){const a=rnd()*6.283,d=rnd()*c.sz*.8;el('circle',{cx:Math.cos(a)*d,cy:Math.sin(a)*d*.8,r:c.sz*(.18+rnd()*.3),fill:c.c,opacity:c.o},g)}
-    el('circle',{cx:0,cy:0,r:c.sz*.3,fill:'#ffffff',opacity:.5},g);}
+    el('circle',{cx:0,cy:0,r:c.sz*.3,fill:'#ffffff',opacity:.5},g);
+    g.style.display='none';crystalGroups.push(g)});
+  setGrowth(growth);
+}
+function setGrowth(frac){const n=Math.floor(crystalGroups.length*frac);
+  crystalGroups.forEach((g,i)=>{const show=i<n;if(show&&g.style.display==='none'){g.style.display='';if(frac<1&&i>n-4)g.classList.add('pop')}else if(!show)g.style.display='none'});
+  const bar=document.querySelector('#controls .meter i');if(bar)bar.style.width=(frac*100)+'%';
 }
 function drawSachet(){
   const g=grp({id:'sachetG',transform:`translate(${sachet.x} ${sachet.y}) rotate(${sachet.tilt})`},art);g.style.cursor='grab';
@@ -369,7 +375,7 @@ function ui(){
     ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(iv)));
     const m=document.createElement('div');m.className='meter';m.innerHTML=`<i style="width:${water*100}%"></i>`;c.appendChild(m);
   }
-  else if(stage===4){mk('加速时间',()=>{growth=Math.min(1,growth+.34);play('chime');render();if(growth>=1)finishGrowth()});
+  else if(stage===4){mk('加速时间',()=>{growth=Math.min(1,growth+.34);play('chime');setGrowth(growth);if(growth>=1){clearInterval(growTimer);finishGrowth()}});
     const m=document.createElement('div');m.className='meter';m.innerHTML=`<i style="width:${growth*100}%"></i>`;c.appendChild(m);
   }
   else if(stage===5){
@@ -390,7 +396,7 @@ function advance(act){
   render();
 }
 function addWater(v){water=Math.min(1,water+v);if(water>=1){play('chime');stage=4;startGrowth()}render()}
-function startGrowth(){clearInterval(growTimer);growTimer=setInterval(()=>{growth=Math.min(1,growth+.05);if(growth>=1){clearInterval(growTimer);finishGrowth()}else render()},650)}
+function startGrowth(){clearInterval(growTimer);growTimer=setInterval(()=>{growth=Math.min(1,growth+.04);setGrowth(growth);if(growth>=1){clearInterval(growTimer);finishGrowth()}},800)}
 function finishGrowth(){growth=1;play('chime');stage=5;render()}
 function cheer(){const t=$('treeG');if(!t)return;t.classList.remove('swaying');void t.getBBox;requestAnimationFrame(()=>t.classList.add('swaying'));play('bell')}
 /* ---------- letter & editor ---------- */
