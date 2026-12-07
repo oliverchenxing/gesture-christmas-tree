@@ -5,29 +5,23 @@
 import { CONFIG } from './config.js';
 
 export const THEMES = {
-    noel: {
-        label: '金绿', name: 'Noël 金绿',
-        bg: 0x06120d, fog: 0x06120d,
-        gold: 0xe9c979, green: 0x173a28, red: 0x9e2b3a, dust: 0xffe9b0,
-        css: { bg1: '#0b2016', bg2: '#040d08', accent: '#e9c979', text: '#f6ecd4' },
+    frost: {
+        label: '霜白', name: 'Frost 霜白',
+        bg: 0x11181d, fog: 0x11181d,
+        gold: 0xdfe9ea, green: 0x1d2f28, red: 0xc9a6ac, dust: 0xe8f0ee,
+        css: { bg1: '#1b262e', bg2: '#0c1114', accent: '#dfe9ea', text: '#eef3f1' },
     },
-    burgundy: {
-        label: '酒红', name: 'Bordeaux 酒红',
-        bg: 0x14070b, fog: 0x14070b,
-        gold: 0xecc987, green: 0x2a1218, red: 0xb03045, dust: 0xffdf9e,
-        css: { bg1: '#260d14', bg2: '#0d0407', accent: '#ecc987', text: '#f9ecdc' },
+    blush: {
+        label: '淡粉晶', name: 'Blush 淡粉晶',
+        bg: 0x181216, fog: 0x181216,
+        gold: 0xe9cfd6, green: 0x27312a, red: 0xd9a7b0, dust: 0xf3e3e6,
+        css: { bg1: '#2a1c22', bg2: '#100a0d', accent: '#e9cfd6', text: '#f6ecef' },
     },
-    glacier: {
-        label: '冰蓝', name: 'Glacier 冰蓝',
-        bg: 0x08111d, fog: 0x08111d,
-        gold: 0xd9e6f5, green: 0x16324a, red: 0x7fb2d9, dust: 0xeaf4ff,
-        css: { bg1: '#0e2036', bg2: '#050b14', accent: '#cfe2f7', text: '#eef5fd' },
-    },
-    rose: {
-        label: '玫瑰金', name: 'Rosé 玫瑰金',
-        bg: 0x170c11, fog: 0x170c11,
-        gold: 0xf0bfae, green: 0x33202a, red: 0xc96f7d, dust: 0xffd9c9,
-        css: { bg1: '#2a141d', bg2: '#0f060a', accent: '#f0bfae', text: '#fbeee8' },
+    pine: {
+        label: '深松', name: 'Pine 深松',
+        bg: 0x0f1712, fog: 0x0f1712,
+        gold: 0xd3dcc4, green: 0x1c2f22, red: 0xa9b494, dust: 0xe6eddc,
+        css: { bg1: '#1d2b20', bg2: '#090f0b', accent: '#d3dcc4', text: '#eef2e6' },
     },
 };
 
@@ -35,12 +29,12 @@ const params = new URLSearchParams(location.search);
 
 function pickTheme() {
     const t = params.get('theme');
-    return t && Object.prototype.hasOwnProperty.call(THEMES, t) ? t : 'noel';
+    return t && Object.prototype.hasOwnProperty.call(THEMES, t) ? t : 'frost';
 }
 
 export const CUSTOM = {
-    title: (params.get('title') || 'Merry Christmas').slice(0, 40),
-    sub: (params.get('sub') || '').slice(0, 60),
+    title: (params.get('title') || '纸树开花').slice(0, 40),
+    sub: (params.get('sub') || '浇一点水，等一夜，雪花就来了').slice(0, 60),
     from: (params.get('from') || '').slice(0, 24),
     theme: pickTheme(),
 };
@@ -81,10 +75,10 @@ export function buildShareLink({ title, sub, from, theme }) {
     const u = new URL(location.href);
     u.search = '';
     const q = new URLSearchParams();
-    if (title && title !== 'Merry Christmas') q.set('title', title);
+    if (title && title !== '纸树开花') q.set('title', title);
     if (sub) q.set('sub', sub);
     if (from) q.set('from', from);
-    if (theme && theme !== 'noel') q.set('theme', theme);
+    if (theme && theme !== 'frost') q.set('theme', theme);
     const qs = q.toString();
     return qs ? `${u.toString()}?${qs}` : u.toString();
 }

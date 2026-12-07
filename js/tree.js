@@ -14,6 +14,7 @@ import { createCaneTexture, createGlowTexture } from './utils.js';
 let star = null;
 let lights = null;
 let halo = null;
+let crystals = null;
 
 export function createTree() {
     const caneCurve = new THREE.CatmullRomCurve3([
@@ -81,6 +82,57 @@ export function createTree() {
 
     createLights();
     createTrunkAndHalo();
+    createCrystals();
+}
+
+/**
+ * 结晶：像小时候那棵浇水纸树——小白点先冒头，一夜之间爬满枝头。
+ * 点位贴在锥体外表面（枝梢处），加载后约 14 秒慢慢「长」出来。
+ */
+function createCrystals() {
+    const count = 900;
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    // 纸树开花的颜色不是均匀撒的，是枝头涂了哪段色、那一片就开哪色：
+    // 按「高度段 × 角度扇区」分簇随机，白霜打底，其余是旧玩具那几色——
+    // 鹅黄、桃粉、天蓝、青绿，饱和都压低半格，不抢。
+    const palette = [0xffffff, 0xf5eeda, 0xf2d060, 0xf0b49a, 0x7fb8e8, 0x63b992, 0xf3cdd3]
+        .map((hex) => new THREE.Color(hex));
+    const white = palette[0];
+    const c = new THREE.Color();
+    const h = CONFIG.particles.treeHeight;
+
+    for (let i = 0; i < count; i++) {
+        const t = Math.pow(Math.random(), 0.75);
+        const y = t * h - h / 2;
+        const r = Math.max(CONFIG.particles.treeRadius * (1 - t), 0.5) * (1.0 + Math.random() * 0.22);
+        const angle = Math.random() * Math.PI * 2;
+        positions[i * 3] = Math.cos(angle) * r;
+        positions[i * 3 + 1] = y;
+        positions[i * 3 + 2] = Math.sin(angle) * r;
+        const band = Math.floor(t * 6);
+        const sector = Math.floor(((angle + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 3));
+        const cluster = (band * 7 + sector * 3 + ((band + sector) % 3)) % palette.length;
+        c.copy(Math.random() < 0.38 ? white : palette[cluster]);
+        colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const material = new THREE.PointsMaterial({
+        size: 0.01,
+        map: createGlowTexture(),
+        vertexColors: true,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+    });
+
+    crystals = new THREE.Points(geometry, material);
+    crystals.frustumCulled = false;
+    mainGroup.add(crystals);
 }
 
 /** 螺旋灯串：沿树身锥面盘旋的发光小点，是这版画面的灵魂。 */
@@ -155,11 +207,20 @@ export function updateTreeGlow() {
     updateStar();
     if (lights) {
         const t = clock.elapsedTime;
-        const target = STATE.mode === 'TREE' ? 0.82 + 0.18 * Math.sin(t * 2.2) : 0.12;
+        const target = STATE.mode === 'TREE' ? 0.5 + 0.1 * Math.sin(t * 2.2) : 0.08;
         lights.material.opacity += (target - lights.material.opacity) * 0.06;
     }
     if (halo) {
         halo.material.opacity = 0.08 + 0.035 * Math.sin(clock.elapsedTime * 1.4);
+    }
+    if (crystals) {
+        // 结晶生长：前 14 秒由小变大、由无到有，之后只留轻微呼吸
+        const t = Math.min(clock.elapsedTime / 14, 1);
+        const grow = 1 - Math.pow(1 - t, 3);
+        const inTree = STATE.mode === 'TREE';
+        crystals.material.size = 0.85 * grow;
+        const target = inTree ? 0.9 * grow : 0.08;
+        crystals.material.opacity += (target - crystals.material.opacity) * 0.05;
     }
 }
 
@@ -199,7 +260,7 @@ export function updateStar() {
     star.lookAt(camera.position);
 
     // 轻微的明暗呼吸，让树顶不至于死板
-    star.material.emissiveIntensity = 1.0 + 0.35 * Math.sin(clock.elapsedTime * 1.6);
+    star.material.emissiveIntensity = 0.5 + 0.18 * Math.sin(clock.elapsedTime * 1.6);
 }
 
 function createStar() {
@@ -228,9 +289,9 @@ function createStar() {
     geometry.center();
 
     const material = new THREE.MeshStandardMaterial({
-        color: 0xffdd88,
-        emissive: 0xffaa00, emissiveIntensity: 1.0,
-        metalness: 1.0, roughness: 0,
+        color: CONFIG.colors.champagneGold,
+        emissive: CONFIG.colors.champagneGold, emissiveIntensity: 0.5,
+        metalness: 0.6, roughness: 0.35,
     });
 
     const star = new THREE.Mesh(geometry, material);

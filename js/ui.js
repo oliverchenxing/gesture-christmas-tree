@@ -122,10 +122,10 @@ function onUpload(e) {
 }
 
 const TEMPLATES = [
-    { label: '给恋人', title: 'Merry Christmas', sub: '今年的星光，都想和你一起看', from: '' },
-    { label: '给朋友', title: 'Merry Christmas', sub: '愿你新的一年，闪闪发光', from: '' },
-    { label: '给家人', title: '圣诞快乐', sub: '愿我们岁岁平安，常伴左右', from: '' },
-    { label: '通用', title: 'Merry Christmas', sub: '把这棵树和满天星光送给你', from: '' },
+    { label: '给恋人', title: '纸树开花', sub: '想和你一起，等一场纸上的雪', from: '' },
+    { label: '给朋友', title: '纸树开花', sub: '愿你的冬天，也有一棵树肯为你开花', from: '' },
+    { label: '给家人', title: '纸树开花', sub: '小时候的冬天，又回来啦', from: '' },
+    { label: '通用', title: '纸树开花', sub: '浇一点水，等一夜，雪花就来了', from: '' },
 ];
 
 function initMaker() {
@@ -133,8 +133,8 @@ function initMaker() {
     if (!panel) return;
     const $ = (id) => document.getElementById(id);
     const titleEl = $('mk-title'), subEl = $('mk-sub'), fromEl = $('mk-from');
-    titleEl.value = CUSTOM.title === 'Merry Christmas' ? '' : CUSTOM.title;
-    titleEl.placeholder = 'Merry Christmas';
+    titleEl.value = CUSTOM.title === '纸树开花' ? '' : CUSTOM.title;
+    titleEl.placeholder = '纸树开花';
     subEl.value = CUSTOM.sub;
     fromEl.value = CUSTOM.from;
 
@@ -167,7 +167,7 @@ function initMaker() {
         b.className = 'chip';
         b.textContent = tpl.label;
         b.addEventListener('click', () => {
-            titleEl.value = tpl.title === 'Merry Christmas' ? '' : tpl.title;
+            titleEl.value = tpl.title === '纸树开花' ? '' : tpl.title;
             subEl.value = tpl.sub;
             applyFromPanel(null);
         });
@@ -192,7 +192,7 @@ function initMaker() {
 
     function currentLink() {
         return buildShareLink({
-            title: titleEl.value.trim() || 'Merry Christmas',
+            title: titleEl.value.trim() || '纸树开花',
             sub: subEl.value.trim(),
             from: fromEl.value.trim(),
             theme: panel.dataset.theme || CUSTOM.theme,
@@ -211,7 +211,7 @@ function initMaker() {
             const h1 = document.getElementById('tree-title');
             const sub = document.getElementById('tree-sub');
             const from = document.getElementById('tree-from');
-            if (h1) h1.textContent = titleEl.value.trim() || 'Merry Christmas';
+            if (h1) h1.textContent = titleEl.value.trim() || '纸树开花';
             if (sub) { sub.textContent = subEl.value.trim(); sub.hidden = !subEl.value.trim(); }
             if (from) { from.textContent = fromEl.value.trim() ? `— ${fromEl.value.trim()}` : ''; from.hidden = !fromEl.value.trim(); }
             return;
