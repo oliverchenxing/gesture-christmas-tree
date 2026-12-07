@@ -16,6 +16,12 @@ let lights = null;
 let halo = null;
 let crystals = null;
 
+/** 结晶生长进度：null = 按加载时长自动长；0..1 = 外部（仪式模式）控制。 */
+let bloomOverride = null;
+export function setBloom(p) { bloomOverride = p === null ? null : Math.max(0, Math.min(1, p)); }
+export function setStarVisible(v) { if (star) star.visible = v; }
+export function setLightsVisible(v) { if (lights) lights.visible = v; }
+
 export function createTree() {
     const caneCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0, -0.5, 0),
@@ -214,8 +220,8 @@ export function updateTreeGlow() {
         halo.material.opacity = 0.08 + 0.035 * Math.sin(clock.elapsedTime * 1.4);
     }
     if (crystals) {
-        // 结晶生长：前 14 秒由小变大、由无到有，之后只留轻微呼吸
-        const t = Math.min(clock.elapsedTime / 14, 1);
+        // 结晶生长：自动模式前 14 秒长满；仪式模式由 setBloom 控制
+        const t = bloomOverride !== null ? bloomOverride : Math.min(clock.elapsedTime / 14, 1);
         const grow = 1 - Math.pow(1 - t, 3);
         const inTree = STATE.mode === 'TREE';
         crystals.material.size = 0.85 * grow;

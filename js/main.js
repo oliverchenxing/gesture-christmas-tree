@@ -5,6 +5,7 @@ import { CONFIG, STATE, applyQuality } from './config.js';
 import { initScene, composer, controls, mainGroup, clock } from './scene.js';
 import { createTree, createDust, updateTreeGlow } from './tree.js';
 import { applyCustomToConfig, applyCustomText } from './custom.js';
+import { initRitual } from './ritual.js';
 import { createSnow, updateSnow } from './snow.js';
 import { initPhotos, loadInitialPhotos } from './photos.js';
 import { updateParticles } from './particle.js';
@@ -31,6 +32,7 @@ function boot() {
     initPhotos();
     initUI();
     applyCustomText();
+    initRitual();
 
     // 关键：先让画面动起来再做别的。
     // 旧版本要 await 完 MediaPipe 才调 animate()，模型下载失败就是一片永久黑屏。
