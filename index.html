@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Christmas · 粒子圣诞树</title>
+    <title>纸树开花 · 一棵会结雪花的树</title>
     <meta name="description" content="一棵会发光的粒子圣诞树：挂上你的照片，写一句祝福，送给重要的人。">
-    <meta name="theme-color" content="#06120d">
+    <meta name="theme-color" content="#11181d">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Merry Christmas · 粒子圣诞树">
+    <meta property="og:title" content="纸树开花 · 一棵会结雪花的树">
     <meta property="og:description" content="挥挥手就能让这棵树炸裂成星云，还能把你的照片挂上去。">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,14 +26,15 @@
 </head>
 <body>
     <div id="vignette"></div>
-    <div id="loader"><div class="spinner"></div><div class="loader-text">Lighting the tree</div></div>
+    <div class="side-note">纸 上 生 花 · 一 夜 雪</div>
+    <div id="loader"><div class="spinner"></div><div class="loader-text">正在结霜</div></div>
     <div id="canvas-container"></div>
 
     <div id="ui-layer">
         <header class="title-block">
-            <div class="title-rule"><span></span><i>✦</i><span></span></div>
-            <h1 id="tree-title">Merry Christmas</h1>
-            <p id="tree-sub" hidden></p>
+            <div class="title-rule"><span></span><i>·</i><span></span></div>
+            <h1 id="tree-title">纸树开花</h1>
+            <p id="tree-sub">浇一点水，等一夜，雪花就来了</p>
             <p id="tree-from" hidden></p>
         </header>
 
@@ -55,7 +56,7 @@
             <button id="mk-close" type="button" aria-label="关闭">×</button>
         </div>
         <label class="field"><span>主标题</span><input id="mk-title" maxlength="40" autocomplete="off"></label>
-        <label class="field"><span>祝福语</span><input id="mk-sub" maxlength="60" autocomplete="off" placeholder="把这棵树和满天星光送给你"></label>
+        <label class="field"><span>祝福语</span><input id="mk-sub" maxlength="60" autocomplete="off" placeholder="浇一点水，等一夜，雪花就来了"></label>
         <label class="field"><span>署名</span><input id="mk-from" maxlength="24" autocomplete="off" placeholder="你的名字"></label>
         <div class="field"><span>模板</span><div class="chip-row" id="mk-templates"></div></div>
         <div class="field"><span>色调</span><div class="chip-row" id="mk-themes"></div></div>
