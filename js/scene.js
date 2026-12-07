@@ -94,10 +94,51 @@ function setupControls() {
     controls.target.set(0, 2, 0);
 
     // 用户拖拽时暂停树的自转，松手后恢复，避免两种旋转叠加导致晕眩。
-    controls.addEventListener('start', () => { STATE.userControllingCamera = true; });
-    controls.addEventListener('end', () => { STATE.userControllingCamera = false; });
+    controls.addEventListener('start', () => {
+        STATE.userControllingCamera = true;
+        returning = false;
+        STATE.viewReset = false;
+        returnAt = 0;
+    });
+    controls.addEventListener('end', () => {
+        STATE.userControllingCamera = false;
+        // 松手 3 秒后自动回正——之前拖到哪个角度就永远停在哪个角度，
+        // 用户反馈「调了一个方向就换不回来了」，就是这里缺了回程。
+        returnAt = clock.elapsedTime + 3;
+    });
 
     controls.update();
+}
+
+/* ---------- 视角回正 ---------- */
+
+const HOME_POS = new THREE.Vector3(0, 2, 50);
+const HOME_TARGET = new THREE.Vector3(0, 2, 0);
+let returning = false;
+let returnAt = 0;
+
+/** 立即开始回正（回正按钮）。 */
+export function resetView() {
+    returning = true;
+    STATE.viewReset = true;
+}
+
+/** 每帧调用：到点自动回正，相机平滑滑回正面。 */
+export function updateViewReturn() {
+    if (!returning && returnAt && clock.elapsedTime >= returnAt) {
+        returning = true;
+        STATE.viewReset = true;
+        returnAt = 0;
+    }
+    if (!returning || !camera || !controls) return;
+
+    camera.position.lerp(HOME_POS, 0.06);
+    controls.target.lerp(HOME_TARGET, 0.06);
+    if (camera.position.distanceTo(HOME_POS) < 0.15) {
+        camera.position.copy(HOME_POS);
+        controls.target.copy(HOME_TARGET);
+        returning = false;
+    }
 }
 
 function setupPostProcessing() {

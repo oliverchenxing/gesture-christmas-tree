@@ -2,7 +2,7 @@
  * 入口：按顺序搭好场景，先跑起渲染循环，再去后台加载手势模型。
  */
 import { CONFIG, STATE, applyQuality } from './config.js';
-import { initScene, composer, controls, mainGroup, clock } from './scene.js';
+import { initScene, composer, controls, mainGroup, clock, updateViewReturn } from './scene.js';
 import { createTree, createDust, updateTreeGlow } from './tree.js';
 import { applyCustomToConfig, applyCustomText } from './custom.js';
 import { initRitual } from './ritual.js';
@@ -72,6 +72,7 @@ function animate() {
     updateParticles(dt, STATE.mode, STATE.focusTarget);
     updateSnow(dt);
     updateTreeGlow();
+    updateViewReturn();
 
     controls.update();
     composer.render();
@@ -79,7 +80,16 @@ function animate() {
 
 /** 手势散开时由手的位置驱动旋转，否则缓慢自转。 */
 function updateRotation(dt) {
-    if (STATE.mode === 'SCATTER' && STATE.hand.detected) {
+    if (STATE.viewReset) {
+        // 回正：转到离当前最近的整圈（正面），倾斜也一并归零
+        const targetY = Math.round(STATE.rotation.y / (Math.PI * 2)) * Math.PI * 2;
+        STATE.rotation.y += (targetY - STATE.rotation.y) * 4.0 * dt;
+        STATE.rotation.x += (0 - STATE.rotation.x) * 4.0 * dt;
+        if (Math.abs(targetY - STATE.rotation.y) < 0.002 && Math.abs(STATE.rotation.x) < 0.002) {
+            STATE.rotation.y = targetY;
+            STATE.viewReset = false;
+        }
+    } else if (STATE.mode === 'SCATTER' && STATE.hand.detected) {
         const targetY = STATE.hand.x * Math.PI * 0.9;
         const targetX = STATE.hand.y * Math.PI * 0.25;
         STATE.rotation.y += (targetY - STATE.rotation.y) * 3.0 * dt;

@@ -75,6 +75,7 @@ export const STATE = {
     hand: { detected: false, x: 0, y: 0 },
     rotation: { x: 0, y: 0 },
     userControllingCamera: false,  // 鼠标拖拽期间暂停自转
+    viewReset: false,              // 回正中：把树转回正面
 };
 
 /**

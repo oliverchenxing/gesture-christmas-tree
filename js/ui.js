@@ -6,6 +6,7 @@ import { handleImageUpload, clearPhotos, photoCount } from './photos.js';
 import { saveImage } from './capture.js';
 import { isDemoMode } from './demo.js';
 import { CUSTOM, THEMES, buildShareLink } from './custom.js';
+import { resetView } from './scene.js';
 
 const SEEN_KEY = 'grand-luxury-tree:onboarded';
 
@@ -21,6 +22,7 @@ export function initUI() {
     document.getElementById('file-input').addEventListener('change', onUpload);
     document.getElementById('folder-input').addEventListener('change', onUpload);
     document.getElementById('save-btn').addEventListener('click', onSave);
+    document.getElementById('reset-view-btn').addEventListener('click', () => { resetView(); setStatus('视角回正中…'); });
     document.getElementById('help-btn').addEventListener('click', () => toggleOnboarding(true));
     document.getElementById('onboarding-close').addEventListener('click', () => toggleOnboarding(false));
     initMaker();
