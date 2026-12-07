@@ -370,9 +370,9 @@ function ui(){
   if(stage===0)mk('拆开包装',()=>advance('tear'));
   else if(stage===1)mk(pieceIn?'插进卡槽':'拼上纸板',()=>advance(pieceIn?'piece2':'piece'));
   else if(stage===2)mk('插入底座',()=>advance('insert'));
-  else if(stage===3){const b=mk('按住 · 倒入魔法水',null);let iv=null;
-    b.addEventListener('pointerdown',()=>{play('pour');iv=setInterval(()=>addWater(.06),110)});
-    ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(iv)));
+  else if(stage===3){const b=mk('按住 · 倒入魔法水',null);
+    b.addEventListener('pointerdown',()=>{play('pour');clearInterval(pourIv);pourIv=setInterval(()=>addWater(.06),110)});
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(pourIv)));
     const m=document.createElement('div');m.className='meter';m.innerHTML=`<i style="width:${water*100}%"></i>`;c.appendChild(m);
   }
   else if(stage===4){mk('加速时间',()=>{growth=Math.min(1,growth+.34);play('chime');setGrowth(growth);if(growth>=1){clearInterval(growTimer);finishGrowth()}});
@@ -395,7 +395,8 @@ function advance(act){
   else if(act==='insert'){play('thock');stage=3}
   render();
 }
-function addWater(v){water=Math.min(1,water+v);if(water>=1){play('chime');stage=4;startGrowth()}render()}
+let pourIv=null;
+function addWater(v){if(stage!==3)return;water=Math.min(1,water+v);if(water>=1){play('chime');clearInterval(pourIv);stage=4;startGrowth()}render()}
 function startGrowth(){clearInterval(growTimer);growTimer=setInterval(()=>{growth=Math.min(1,growth+.04);setGrowth(growth);if(growth>=1){clearInterval(growTimer);finishGrowth()}},800)}
 function finishGrowth(){growth=1;play('chime');stage=5;render()}
 function cheer(){const t=$('treeG');if(!t)return;t.classList.remove('swaying');void t.getBBox;requestAnimationFrame(()=>t.classList.add('swaying'));play('bell')}
