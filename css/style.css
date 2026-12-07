@@ -1,0 +1,402 @@
+/* ============ 基础 ============ */
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    background-color: #050d1a;
+    font-family: 'Times New Roman', serif;
+}
+
+#canvas-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* ============ 加载遮罩 ============ */
+#loader {
+    position: absolute;
+    inset: 0;
+    background: #050d1a;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease-out;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-top: 1px solid #d4af37;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loader-text {
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-top: 20px;
+    text-transform: uppercase;
+    font-weight: 100;
+}
+
+/* 尊重「减少动态效果」的系统偏好 */
+@media (prefers-reduced-motion: reduce) {
+    .spinner { animation: none; }
+}
+
+/* ============ UI 层 ============ */
+#ui-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    box-sizing: border-box;
+    transition: opacity 0.5s ease;
+}
+
+h1 {
+    color: #fceea7;
+    font-size: clamp(28px, 6vw, 56px);
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 6px;
+    text-shadow: 0 0 50px rgba(252, 238, 167, 0.6);
+    background: linear-gradient(to bottom, #fff, #eebb66);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    opacity: 0.9;
+    text-align: center;
+}
+
+/* ============ 控制按钮 ============ */
+.controls-wrapper {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    z-index: 20;
+    transition: opacity 0.5s ease;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.upload-btn {
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: #d4af37;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 10px;
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    min-width: 120px;
+}
+
+.upload-btn:hover,
+.upload-btn:focus-within {
+    background: #d4af37;
+    color: #000;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.hint-text {
+    color: rgba(212, 175, 55, 0.5);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: right;
+    line-height: 1.6;
+}
+
+input[type='file'] {
+    /* 不能用 display:none，否则键盘用户无法聚焦到 label 里的 input */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ============ 摄像头预览 ============ */
+#webcam-wrapper {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    width: 280px;
+    height: 210px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+    border-radius: 4px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 50;
+    background: #000;
+    transition: opacity 0.5s ease;
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* 镜像，符合照镜子的直觉 */
+}
+
+/* 状态条：默认只在摄像头预览下方显示一行简短提示 */
+#status-info {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+    color: rgba(212, 175, 55, 0.8);
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2px 5px;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============ 快捷键状态 ============ */
+/* H：隐藏所有 UI，用于截图 / 录屏 */
+/*
+ * 只写 opacity:0 是不够的：.controls-wrapper 自己声明了 pointer-events:auto，
+ * 会盖过从祖先继承来的 none，于是「隐藏」后的按钮依然会吃掉点击 ——
+ * 想拖拽旋转却打开了文件选择框。visibility:hidden 既能真正取消命中测试，
+ * 也能让按钮退出 Tab 顺序；延迟 0.5s 生效是为了不打断淡出动画。
+ */
+.ui-hidden-all #ui-layer,
+.ui-hidden-all #webcam-wrapper {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+/*
+ * 这条必须单独写，且不能依赖上面那个带延迟的 visibility：
+ * 一是 .controls-wrapper 自己的 pointer-events:auto 会盖过祖先的 none，
+ * 二是 visibility 挂在 transition 上，延迟期间（以及标签页被浏览器冻结时）
+ * 按钮依然可点。pointer-events 不参与过渡，写在这里是立即生效的。
+ */
+.ui-hidden-all .controls-wrapper {
+    pointer-events: none;
+}
+
+/* D：手势原始数值默认隐藏，调阈值时才打开 */
+#debug-info {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    display: none;
+    color: rgba(212, 175, 55, 0.9);
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2px 5px;
+    pointer-events: none;
+}
+
+.debug-visible #debug-info {
+    display: block;
+}
+
+/* ============ 小屏适配 ============ */
+@media (max-width: 720px) {
+    .controls-wrapper {
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+        align-items: stretch;
+    }
+
+    .btn-group { justify-content: stretch; }
+    .upload-btn { flex: 1; }
+    .hint-text { text-align: center; }
+
+    #webcam-wrapper {
+        width: 140px;
+        height: 105px;
+        bottom: auto;
+        top: 20px;
+        left: 20px;
+    }
+}
+
+/* ============ 首次引导 ============ */
+#onboarding {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(5, 13, 26, 0.72);
+    backdrop-filter: blur(6px);
+    animation: fade-in 0.5s ease both;
+}
+
+#onboarding[hidden] {
+    display: none;
+}
+
+.onboarding-card {
+    max-width: 440px;
+    width: 100%;
+    padding: 32px;
+    box-sizing: border-box;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 6px;
+    background: rgba(10, 16, 28, 0.9);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+.onboarding-card h2 {
+    margin: 0 0 24px;
+    color: #fceea7;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+.gesture-list {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.gesture-list li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 2px 14px;
+    text-align: left;
+}
+
+.gesture-emoji {
+    grid-row: 1 / 3;
+    font-size: 30px;
+    line-height: 1;
+    text-align: center;
+}
+
+.gesture-list strong {
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.gesture-list li > span:last-child {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.onboarding-note {
+    margin: 0 0 24px;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.onboarding-note kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 3px;
+    color: #d4af37;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+}
+
+.onboarding-start {
+    margin: 0 auto;
+    min-width: 160px;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #onboarding { animation: none; }
+}
+
+/* ===== 定制版审美覆盖：深色丝绒夜 + 香槟金箔 + 衬线排版 ===== */
+:root{--bg-1:#0b2016;--bg-2:#040d08;--accent:#e9c979;--ink:#f6ecd4}
+body{background:radial-gradient(120% 90% at 50% 30%,var(--bg-1) 0%,var(--bg-2) 62%,#020604 100%);font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif}
+#vignette{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(90% 75% at 50% 42%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#ui-layer{padding-top:34px}
+.title-block{text-align:center;pointer-events:none;padding:0 20px}
+.title-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;color:var(--accent);opacity:.85}
+.title-rule span{display:block;width:min(120px,22vw);height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.title-rule span:last-child{background:linear-gradient(90deg,var(--accent),transparent)}
+.title-rule i{font-style:normal;font-size:11px}
+h1{font-family:Cinzel,"Noto Serif SC",serif;font-size:clamp(30px,5.6vw,54px);letter-spacing:.14em;color:var(--ink);background:linear-gradient(to bottom,#fff8e7 0%,var(--accent) 78%);-webkit-background-clip:text;background-clip:text;text-shadow:none}
+#tree-sub{margin:10px 0 0;font-size:clamp(16px,2.6vw,22px);font-style:italic;color:rgba(246,236,212,.88);letter-spacing:.06em}
+#tree-from{margin:6px 0 0;font-size:14px;color:var(--accent);letter-spacing:.18em}
+.controls-wrapper{top:auto;right:50%;transform:translateX(50%);bottom:26px;align-items:center}
+.btn-group{gap:8px;flex-wrap:wrap;justify-content:center}
+.upload-btn{background:rgba(8,14,10,.55);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent);border-radius:999px;padding:9px 18px;min-width:0;font-family:"Noto Serif SC",serif;text-transform:none;letter-spacing:.12em;font-size:12px;backdrop-filter:blur(10px)}
+.upload-btn:hover,.upload-btn:focus-within{background:var(--accent);color:#171106;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 45%,transparent)}
+.upload-btn.ghost{opacity:.75}.upload-btn.solid{background:var(--accent);color:#171106}
+.hint-text{text-align:center;color:rgba(246,236,212,.42);text-transform:none;font-size:11px;letter-spacing:.14em}
+#webcam-wrapper{width:220px;height:165px;border-radius:10px;border-color:color-mix(in srgb,var(--accent) 40%,transparent);bottom:24px;left:24px}
+#maker{position:absolute;top:0;right:0;height:100%;width:min(360px,92vw);z-index:90;background:linear-gradient(180deg,rgba(10,16,12,.92),rgba(6,10,8,.96));border-left:1px solid color-mix(in srgb,var(--accent) 35%,transparent);backdrop-filter:blur(16px);padding:26px 24px;box-sizing:border-box;transform:translateX(105%);transition:transform .45s cubic-bezier(.22,1,.36,1);overflow-y:auto;color:var(--ink)}
+#maker.open{transform:none}
+.maker-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.maker-head h2{font-family:Cinzel,"Noto Serif SC",serif;letter-spacing:.2em;font-weight:600;margin:0;color:var(--accent);font-size:19px}
+.maker-head p{margin:6px 0 0;font-size:13px;color:rgba(246,236,212,.55)}
+#mk-close{background:none;border:none;color:var(--accent);font-size:26px;cursor:pointer;line-height:1}
+.field{display:block;margin-bottom:16px}
+.field>span{display:block;font-size:11px;letter-spacing:.28em;color:var(--accent);margin-bottom:8px}
+.field input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.045);border:1px solid rgba(246,236,212,.16);border-radius:8px;color:var(--ink);padding:11px 12px;font-size:15px;font-family:"Noto Serif SC",serif;outline:none}
+.field input:focus{border-color:var(--accent)}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip,.swatch{background:rgba(255,255,255,.045);border:1px solid rgba(246,236,212,.16);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;font-family:"Noto Serif SC",serif;font-size:12.5px;display:inline-flex;gap:7px;align-items:center}
+.chip:hover,.swatch:hover{border-color:var(--accent)}
+.swatch.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.swatch span{width:11px;height:11px;border-radius:50%;display:inline-block}
+.check{display:flex;gap:9px;align-items:center;font-size:13px;color:rgba(246,236,212,.75);margin:4px 0 18px}
+.maker-actions{display:flex;gap:8px;margin-bottom:10px}.maker-actions .upload-btn{flex:1}
+.maker-note{font-size:12.5px;line-height:1.75;color:rgba(246,236,212,.5);margin-top:14px}
+@media(max-width:720px){.controls-wrapper{bottom:18px;left:12px;right:12px;transform:none}.title-block{padding-top:6px}#webcam-wrapper{top:16px;left:16px}}
