@@ -90,6 +90,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);
   padding:9px 20px;font-size:13.5px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:all .3s ease;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%)}
+@media(min-width:820px){.stage{max-width:600px;margin-left:auto;margin-right:auto}}
 @media(max-width:640px){.book{margin:8px;padding:14px 13px 18px}.letter{inset:3% 3.5%;padding:20px 18px}.tray button{width:64px}}
 </style>
 </head>
@@ -108,7 +109,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
   <section class="stage" id="stageBox">
     <img class="bgimg" id="bgPlate" alt="">
     <div class="veil" id="veil"></div>
-    <svg id="scene" viewBox="118 20 284 446" role="img" aria-label="纸圣诞树小场景">
+    <svg id="scene" viewBox="88 20 344 446" role="img" aria-label="纸圣诞树小场景">
       <defs>
         <linearGradient id="dish" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#7d9b84"/><stop offset="1" stop-color="#4d6b58"/>
@@ -274,7 +275,7 @@ const ICONS={};
 ORNS.forEach(([k])=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-20 -20 40 40');ornSVG(k,s,0,0);ICONS[k]=s.outerHTML});
 
 /* ---------- stage scenes ---------- */
-function ground(){el('ellipse',{cx:260,cy:428,rx:150,ry:17,fill:'#54452e',opacity:.13},art);path(art,'M118 424 H402',{stroke:'#b49b6d','stroke-width':1,opacity:.6})}
+function ground(){el('ellipse',{cx:260,cy:428,rx:150,ry:17,fill:'#54452e',opacity:.13},art);path(art,'M92 424 H428',{stroke:'#b49b6d','stroke-width':1,opacity:.6})}
 function sceneBag(){
   ground();
   const g=hot(grp({transform:'translate(260 250) rotate(-3)'},art),'tear','撕开包装');
@@ -319,7 +320,7 @@ function sceneTree(withSachet){
 function drawCrystalsOn(tree){const f=tree._f;const holder=grp({},f);/* crystals in tree-local coords */
   const n=Math.floor(clusters.length*growth);
   for(let i=0;i<n;i++){const c=clusters[i];const g=grp({transform:`translate(${c.x} ${c.y})`,class:(growth>=1||i>n-3)?'pop':''},holder);
-    for(let j=0;j<20;j++){const a=rnd()*6.283,d=rnd()*c.sz*.8;el('circle',{cx:Math.cos(a)*d,cy:Math.sin(a)*d*.8,r:c.sz*(.14+rnd()*.24),fill:c.c,opacity:c.o},g)}
+    for(let j=0;j<11;j++){const a=rnd()*6.283,d=rnd()*c.sz*.8;el('circle',{cx:Math.cos(a)*d,cy:Math.sin(a)*d*.8,r:c.sz*(.18+rnd()*.3),fill:c.c,opacity:c.o},g)}
     el('circle',{cx:0,cy:0,r:c.sz*.3,fill:'#ffffff',opacity:.5},g);}
 }
 function drawSachet(){
@@ -389,7 +390,7 @@ function advance(act){
   render();
 }
 function addWater(v){water=Math.min(1,water+v);if(water>=1){play('chime');stage=4;startGrowth()}render()}
-function startGrowth(){clearInterval(growTimer);growTimer=setInterval(()=>{growth=Math.min(1,growth+.028);if(growth>=1){clearInterval(growTimer);finishGrowth()}else render()},420)}
+function startGrowth(){clearInterval(growTimer);growTimer=setInterval(()=>{growth=Math.min(1,growth+.05);if(growth>=1){clearInterval(growTimer);finishGrowth()}else render()},650)}
 function finishGrowth(){growth=1;play('chime');stage=5;render()}
 function cheer(){const t=$('treeG');if(!t)return;t.classList.remove('swaying');void t.getBBox;requestAnimationFrame(()=>t.classList.add('swaying'));play('bell')}
 /* ---------- letter & editor ---------- */
@@ -408,7 +409,7 @@ function applyTheme(){document.body.classList.toggle('night',P.theme==='night')}
 $('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent='声音：'+(soundOn?'开':'关');if(soundOn)play('click')};
 $('resetBtn').onclick=()=>{stage=0;pieceIn=false;water=0;growth=0;decor=[];selected=null;sachet={x:356,y:300,home:{x:356,y:300},tilt:0};rot=0;$('letter').classList.remove('open');render()};
 /* ---------- pointer: drag sachet / ornaments / turn / hot taps ---------- */
-function svgPoint(e){const r=scene.getBoundingClientRect();return{x:118+(e.clientX-r.left)/r.width*284,y:20+(e.clientY-r.top)/r.height*446}}
+function svgPoint(e){const r=scene.getBoundingClientRect();return{x:88+(e.clientX-r.left)/r.width*344,y:20+(e.clientY-r.top)/r.height*446}}
 let drag=null;
 scene.addEventListener('pointerdown',e=>{
   const h=e.target.closest('[data-action]');
@@ -420,7 +421,7 @@ scene.addEventListener('pointerdown',e=>{
   if(stage===5&&selected){drag={type:'place',k:selected};return}
   if(stage>=2){drag={type:'turn',sx:e.clientX,sr:rot}}
 });
-scene.addEventListener('pointermove',e=>{
+window.addEventListener('pointermove',e=>{
   if(!drag)return;const pt=svgPoint(e);
   if(drag.type==='sachet'){sachet.x=Math.max(140,Math.min(390,pt.x-drag.dx));sachet.y=Math.max(60,Math.min(330,pt.y-drag.dy));
     const near=Math.hypot(sachet.x-260,sachet.y-330)<95;sachet.tilt=near?-32:0;render();
@@ -429,7 +430,7 @@ scene.addEventListener('pointermove',e=>{
   else if(drag.type==='turn'){rot=Math.max(-72,Math.min(72,drag.sr+(e.clientX-drag.sx)*.45));applyTurn()}
   else if(drag.type==='hot'){drag.x=pt.x;drag.y=pt.y}
 });
-scene.addEventListener('pointerup',e=>{
+window.addEventListener('pointerup',e=>{
   if(!drag)return;const pt=svgPoint(e);
   if(drag.type==='hot'){const act=drag.act;
     if(act==='tear')advance('tear');else if(act==='piece')advance('piece');else if(act==='piece2')advance('piece2');
