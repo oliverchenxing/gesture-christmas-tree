@@ -7,44 +7,49 @@
 <meta name="description" content="拆开、组装、浇水，等一棵纸圣诞树在冬天里开花。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,550&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,550&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f7f1de; --paper2:#efe5cb; --ink:#43382a; --soft:#7d6c50;
-  --line:#b49b6d; --frame:#8a6f4d; --red:#a4442f; --gold:#c69c48; --green:#5f7d5e;
-  --outside:#d9cbab;
+  --paper:#1E332A; --paper2:#16281F; --ink:#F3E9CF; --soft:#C9BC9C; --sage:#8FAF9C;
+  --gold:#D9B36A; --line:#726D47; --frame:#D9B36A; --red:#D9B36A; --outside:#14231D;
 }
-body.night{--paper:#22392f; --paper2:#1b2f27; --ink:#ecdfc2; --soft:#b3a888; --line:#5d7263; --frame:#c8ab72; --outside:#14231d}
+body.frost{--paper:#24382E; --paper2:#1A2B23; --ink:#F5EFDB; --soft:#CFC7AB; --sage:#9DB8A6; --gold:#DCC07A; --line:#77683F; --frame:#DCC07A; --red:#DCC07A; --outside:#101D16}
+body.rose{--paper:#33272A; --paper2:#271D20; --ink:#F7EAD9; --soft:#D8C2B4; --sage:#B49B90; --gold:#D9A08A; --line:#7A5A4C; --frame:#D9A08A; --red:#D9A08A; --outside:#1D1416}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--outside);color:var(--ink);font-family:"Noto Serif SC",serif;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(rgba(120,95,55,.14) 1px,transparent 1.1px);background-size:7px 7px}
-.book{max-width:1060px;margin:16px auto;background:var(--paper);border:3px solid var(--frame);
-  box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 7px var(--line),0 22px 55px rgba(80,60,30,.28);
-  padding:20px 26px 24px;position:relative}
+body{background:var(--outside);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;-webkit-font-smoothing:antialiased}
+.book{max-width:1060px;margin:16px auto;background:var(--paper);border:1px solid var(--frame);
+  box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--line),0 24px 60px rgba(10,20,15,.4);
+  padding:20px 26px 24px;position:relative;animation:rise 700ms cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .mast{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.brand{font-family:Fraunces,serif;letter-spacing:.34em;font-size:12px;font-weight:650}
+.brand{font-family:Fraunces,serif;letter-spacing:.14em;font-size:12px;font-weight:650;color:var(--soft)}
 .brand svg{vertical-align:-2px;margin-left:8px}
 .tools{display:flex;gap:18px;font-size:13px}
-.tools button{background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);font:inherit;cursor:pointer;padding:0 0 2px}
-.steps{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:14px 0 4px;font-size:12.5px;color:var(--soft);letter-spacing:.06em}
-.steps b{color:var(--red);font-weight:700}
-.steps span.on{color:var(--red);font-weight:700}
-.stage{position:relative;margin-top:8px;border:1.5px solid var(--line);background:var(--paper2);overflow:hidden}
-.stage .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;pointer-events:none;filter:saturate(.92)}
-.stage .veil{position:absolute;inset:0;background:var(--paper2);opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.tools button{background:none;border:0;border-bottom:1px solid var(--gold);color:var(--ink);font:inherit;cursor:pointer;padding:0 0 2px}
+.steps{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px;font-size:12.5px;color:var(--soft)}
+.steps i{font-family:Fraunces,serif;font-style:italic;font-weight:550;color:var(--sage);margin-right:5px}
+.steps span.on{color:var(--ink);font-weight:700}
+.steps span.on i{color:var(--gold)}
+.steps .sep{color:var(--sage)}
+.stage{position:relative;margin-top:8px;border:1px solid var(--line);background:var(--paper2);overflow:hidden}
+.stage .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;pointer-events:none;filter:saturate(.85) brightness(.78)}
+.stage .veil{position:absolute;inset:0;background:rgba(20,35,29,.52);opacity:0;pointer-events:none;transition:opacity 1.2s ease}
 svg#scene{display:block;width:100%;height:auto;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
-.poem{border-top:1.5px solid var(--line);margin-top:16px;padding-top:15px;text-align:center}
-.poem .kick{font-family:Fraunces,serif;font-size:10.5px;letter-spacing:.42em;color:var(--soft)}
-.poem h2{margin:7px 0 5px;font-size:clamp(24px,4.6vw,34px);font-weight:700;letter-spacing:.04em}
+.poem{border-top:1px solid var(--line);margin-top:16px;padding-top:15px;text-align:center}
+.poem .kick{font-family:Fraunces,serif;font-style:italic;font-size:12.5px;letter-spacing:.02em;color:var(--gold)}
+.poem h2{margin:7px 0 5px;font-size:clamp(24px,4.6vw,34px);font-weight:900;letter-spacing:.03em}
 .poem p{margin:0 auto;max-width:34em;font-size:14.5px;line-height:1.75;color:var(--soft)}
 .controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
-.btn{font:inherit;font-size:15px;letter-spacing:.08em;cursor:pointer;border:1.5px solid var(--green);
-  background:var(--green);color:#f7f1de;padding:11px 26px;transition:transform .15s ease,box-shadow .15s ease}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(70,80,50,.25)}
+.btn{font:inherit;font-size:15px;letter-spacing:.08em;cursor:pointer;border:1px solid var(--ink);
+  background:var(--ink);color:var(--paper);border-radius:0;padding:11px 26px;transition:background 200ms ease,color 200ms ease,transform .15s ease}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn:focus-visible,.tools button:focus-visible,.tray button:focus-visible,.closer:focus-visible,.foot button:focus-visible,
+dialog button:focus-visible,dialog input:focus-visible,dialog textarea:focus-visible,dialog select:focus-visible{outline:2px dashed var(--gold);outline-offset:3px}
 .meter{width:min(420px,80%);height:8px;border:1px solid var(--line);margin:4px auto 0;background:transparent}
 .meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s ease}
 .tray{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:6px}
@@ -52,52 +57,52 @@ svg#scene{display:block;width:100%;height:auto;position:relative;touch-action:no
   font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .15s ease}
 .tray button svg{width:30px;height:30px}
 .tray button:hover{transform:translateY(-2px)}
-.tray button.sel{border-color:var(--red);background:rgba(164,68,47,.06)}
+.tray button.sel{border-color:var(--gold);background:rgba(255,244,214,.07)}
 .tray button.used{opacity:.38}
 .foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:20px;padding-top:11px;
-  font-family:Fraunces,serif;font-size:10.5px;letter-spacing:.3em;color:var(--soft)}
-.foot button{background:none;border:0;color:var(--soft);font:inherit;letter-spacing:.2em;cursor:pointer;text-decoration:underline}
+  font-family:Fraunces,serif;font-size:11.5px;letter-spacing:.06em;color:var(--sage)}
+.foot button{background:none;border:0;color:var(--soft);font:inherit;letter-spacing:.06em;cursor:pointer;text-decoration:underline}
 /* letter */
-.letter{position:absolute;inset:4.5% 6%;background:var(--paper);border:1.5px solid var(--line);
-  box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5.5px var(--line),0 24px 60px rgba(60,45,20,.35);
+.letter{position:absolute;inset:4.5% 6%;background:var(--paper);color:var(--ink);border:1px solid var(--gold);
+  box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--line),0 24px 60px rgba(10,20,15,.4);
   padding:26px 30px;overflow:auto;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .55s ease;z-index:5}
 .letter.open{opacity:1;pointer-events:auto;transform:none}
 .letter .to{font-size:13px;letter-spacing:.24em;color:var(--soft)}
 .letter h3{font-family:Fraunces,serif;font-size:clamp(30px,6vw,46px);line-height:1.04;margin:12px 0 4px;font-weight:650}
 .letter .msg{font-size:16.5px;line-height:2;margin:14px 0 6px;white-space:pre-wrap}
 .letter .from{text-align:right;font-size:14.5px;color:var(--soft);margin-top:8px}
-.letter .closer{display:block;margin:16px auto 4px;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;padding-bottom:2px}
+.letter .closer{display:block;margin:16px auto 4px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;padding-bottom:2px}
 .plates{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 6px;scroll-snap-type:x mandatory}
 .plates figure{flex:0 0 58%;scroll-snap-align:center;margin:0}
-.plates img{width:100%;display:block;border:1px solid var(--line);box-shadow:0 5px 16px rgba(90,70,40,.2)}
-.plates figcaption{font-size:10px;letter-spacing:.16em;color:var(--soft);text-align:center;margin-top:5px;font-family:Fraunces,serif}
+.plates img{width:100%;display:block;border:1px solid var(--line);box-shadow:0 5px 16px rgba(10,20,15,.35)}
+.plates figcaption{font-size:10px;letter-spacing:.16em;color:var(--sage);text-align:center;margin-top:5px;font-family:Fraunces,serif}
 .plates-note{text-align:center;font-size:11.5px;color:var(--soft);letter-spacing:.12em;margin:2px 0 0}
 /* snow */
-.flake{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:.85;pointer-events:none;animation:fall linear infinite}
+.flake{position:absolute;top:-4%;border-radius:50%;background:#fdfaf2;opacity:.85;pointer-events:none;animation:fall linear infinite;z-index:1}
 @keyframes fall{to{transform:translateY(560px)}}
 @keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 .pop{transform-box:fill-box;transform-origin:center;animation:pop .5s ease both}
 @keyframes sway{0%,100%{transform:rotate(0)}25%{transform:rotate(1.6deg)}65%{transform:rotate(-1.2deg)}}
 .swaying{transform-box:fill-box;transform-origin:50% 100%;animation:sway 1.4s ease}
 .planeF,.planeB{transform-box:fill-box;transform-origin:50% 100%}
-dialog{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);max-width:430px;width:calc(100% - 32px);padding:24px 26px}
-dialog::backdrop{background:rgba(50,40,20,.45)}
-dialog h3{margin:0 0 4px;font-size:20px}
+dialog{border:1px solid var(--gold);background:var(--paper);color:var(--ink);max-width:430px;width:calc(100% - 32px);padding:24px 26px;border-radius:0}
+dialog::backdrop{background:rgba(10,20,15,.62)}
+dialog h3{margin:0 0 4px;font-size:20px;font-weight:900}
 dialog p{font-size:13px;color:var(--soft);line-height:1.7;margin:4px 0 10px}
 dialog label{display:block;font-size:12.5px;letter-spacing:.1em;margin-top:12px;color:var(--soft)}
-dialog input,dialog textarea,dialog select{width:100%;font:inherit;font-size:15px;padding:8px 10px;margin-top:5px;background:transparent;border:1px solid var(--line);color:var(--ink)}
-dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+dialog input,dialog textarea,dialog select{width:100%;font:inherit;font-size:15px;padding:8px 10px;margin-top:5px;background:var(--paper2);border:1px solid var(--line);color:var(--ink);border-radius:0}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);
   padding:9px 20px;font-size:13.5px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:all .3s ease;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%)}
 @media(min-width:820px){.stage{max-width:600px;margin-left:auto;margin-right:auto}}
 @media(max-width:640px){.book{margin:8px;padding:14px 13px 18px}.letter{inset:3% 3.5%;padding:20px 18px}.tray button{width:64px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="book">
   <header class="mast">
-    <div class="brand">MERRY&nbsp;LITTLE&nbsp;THINGS<svg width="13" height="13" viewBox="-10 -10 20 20"><g stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"><path d="M0 -8V8M-7 -4L7 4M7 -4L-7 4"/></g></svg></div>
+    <div class="brand">Merry Little Things<svg width="13" height="13" viewBox="-10 -10 20 20"><g stroke="#D9B36A" stroke-width="2.6" stroke-linecap="round"><path d="M0 -8V8M-7 -4L7 4M7 -4L-7 4"/></g></svg></div>
     <div class="tools">
       <button id="soundBtn" type="button">声音：开</button>
       <button id="customBtn" type="button">定制贺卡</button>
@@ -124,7 +129,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
     <article class="letter" id="letter" aria-label="圣诞祝福">
       <div class="to" id="letterTo"></div>
       <h3>Merry<br>Christmas.</h3>
-      <svg width="14" height="14" viewBox="-10 -10 20 20"><g stroke="#a4442f" stroke-width="2.6" stroke-linecap="round"><path d="M0 -8V8M-7 -4L7 4M7 -4L-7 4"/></g></svg>
+      <svg width="14" height="14" viewBox="-10 -10 20 20"><g stroke="#D9B36A" stroke-width="2.6" stroke-linecap="round"><path d="M0 -8V8M-7 -4L7 4M7 -4L-7 4"/></g></svg>
       <div class="msg" id="letterMsg"></div>
       <div class="from" id="letterFrom"></div>
       <button class="closer" id="closeLetter" type="button">收起信纸，看看我的树</button>
@@ -134,14 +139,14 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
   </section>
 
   <section class="poem">
-    <div class="kick" id="kick">FIELD NOTES · DECEMBER</div>
+    <div class="kick" id="kick">Field notes · December</div>
     <h2 id="capTitle"></h2>
     <p id="capHint"></p>
     <div class="controls" id="controls"></div>
   </section>
 
   <footer class="foot">
-    <span>NO. 01 — THE CHRISTMAS GROWING KIT</span>
+    <span>No. 01 — The Christmas Growing Kit</span>
     <button id="resetBtn" type="button">重新种一棵</button>
   </footer>
 </div>
@@ -153,7 +158,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
   <label>署名<input id="fFrom" maxlength="30" placeholder="例如：Oliver"></label>
   <label>想说的话<textarea id="fMsg" rows="4" maxlength="350"></textarea></label>
   <label>纸面配色
-    <select id="fTheme"><option value="classic">复古奶油纸</option><option value="night">深绿冬夜</option></select>
+    <select id="fTheme"><option value="night">深松夜雪</option><option value="frost">霜白冬夜</option><option value="rose">粉晶冬夜</option></select>
   </label>
   <div class="row">
     <button class="btn ghost" id="cancelBtn" type="button">取消</button>
@@ -189,7 +194,7 @@ const sfx={
 function play(name,arg){if(soundOn)try{sfx[name](arg)}catch(e){}}
 
 /* ---------- state ---------- */
-const DEF={to:'亲爱的你',from:'给你送来冬天的人',msg:'这棵树是我一页一页拼、一勺一勺浇，长了整个冬天才开花的。\n愿你新的一年，也慢慢长出属于自己的花。',theme:'classic'};
+const DEF={to:'亲爱的你',from:'给你送来冬天的人',msg:'这棵树是我一页一页拼、一勺一勺浇，长了整个冬天才开花的。\n愿你新的一年，也慢慢长出属于自己的花。',theme:'night'};
 let P={...DEF};
 try{const h=location.hash.slice(1);if(h){const o=JSON.parse(decodeURIComponent(escape(atob(h))));P={...DEF,...o}}}catch(e){}
 let stage=0, pieceIn=false, water=0, growth=0, decor=[], selected=null, growTimer=null, rot=0;
@@ -225,7 +230,7 @@ function drawTree(parent,withCross){
 }
 function drawDish(parent,waterLevel){
   const g=grp({transform:'translate(260 402)'},parent);
-  el('ellipse',{cx:0,cy:16,rx:118,ry:20,fill:'#54452e',opacity:.18},g);
+  el('ellipse',{cx:0,cy:16,rx:118,ry:20,fill:'#0a140f',opacity:.35},g);
   path(g,'M-112 -4 V12 Q-112 38 0 38 Q112 38 112 12 V-4 Z',{fill:'url(#dish)',stroke:'#3c5a47','stroke-width':1.4});
   el('ellipse',{cx:0,cy:-4,rx:112,ry:27,fill:'#93ad9c',stroke:'#3f6e59','stroke-width':2},g);
   el('ellipse',{cx:0,cy:-4,rx:103,ry:22,fill:waterLevel>0?'url(#waterG)':'#c9cda9'},g);
@@ -233,7 +238,8 @@ function drawDish(parent,waterLevel){
   return g;
 }
 /* ---------- crystals: soft fluff clusters, colours re-rolled each load ---------- */
-const PALETTE=['#fdfaf2','#fdfaf2','#fdfaf2','#f6dd8f','#f4b8c1','#a9cfe0','#a8d5ba','#e8a798'];
+const PALETTES={night:['#fdfaf2','#fdfaf2','#fdfaf2','#f6dd8f','#f4b8c1','#a9cfe0','#a8d5ba','#e8a798'],frost:['#fdfaf2','#fdfaf2','#fdfaf2','#fdfaf2','#eef3ec','#dfe9e4','#f6dd8f','#a9cfe0'],rose:['#fdfaf2','#fdfaf2','#f4b8c1','#f4b8c1','#e8a798','#f6dd8f','#f9dcd2','#a8d5ba']};
+let PALETTE=PALETTES.night;
 let clusters=[];
 function rollCrystals(){
   seed=(Date.now()%2147483647)||7; clusters=[];
@@ -275,7 +281,7 @@ const ICONS={};
 ORNS.forEach(([k])=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-20 -20 40 40');ornSVG(k,s,0,0);ICONS[k]=s.outerHTML});
 
 /* ---------- stage scenes ---------- */
-function ground(){el('ellipse',{cx:260,cy:428,rx:150,ry:17,fill:'#54452e',opacity:.13},art);path(art,'M92 424 H428',{stroke:'#b49b6d','stroke-width':1,opacity:.6})}
+function ground(){el('ellipse',{cx:260,cy:428,rx:150,ry:17,fill:'#0a140f',opacity:.3},art);path(art,'M92 424 H428',{stroke:'#b49b6d','stroke-width':1,opacity:.6})}
 function sceneBag(){
   ground();
   const g=hot(grp({transform:'translate(260 250) rotate(-3)'},art),'tear','撕开包装');
@@ -296,17 +302,17 @@ function scenePieces(){
   if(!pieceIn){
     const a=hot(grp({transform:'translate(196 388) rotate(-11) scale(.9)'},art),'piece','拼上第一片纸板');drawTree(a,false);
     const b=hot(grp({transform:'translate(330 382) rotate(12) scale(.9)'},art),'piece','拼上第二片纸板');drawTree(b,false);
-    path(art,'M232 218 Q260 196 288 218',{stroke:'#a4442f',fill:'none','stroke-dasharray':'4 5','stroke-width':1.4});
-    txt(art,260,192,'→ ←',{fill:'#a4442f','font-size':17});
+    path(art,'M232 218 Q260 196 288 218',{stroke:'#D9B36A',fill:'none','stroke-dasharray':'4 5','stroke-width':1.4});
+    txt(art,260,192,'→ ←',{fill:'#D9B36A','font-size':17});
   }else{
     const a=hot(grp({transform:'translate(260 392)'},art),'piece2','把第二片插进卡槽');drawTree(a,true);
-    txt(art,260,104,'还差一片 · 点一点它',{fill:'#a4442f','font-size':13.5});
+    txt(art,260,104,'还差一片 · 点一点它',{fill:'#D9B36A','font-size':13.5});
   }
 }
 function sceneInsert(){
   ground();drawDish(art,0);
   const t=hot(grp({transform:'translate(260 330)'},art),'insert','把纸树拖进底座');drawTree(t,true);
-  txt(art,260,352,'↓',{fill:'#a4442f','font-size':22});
+  txt(art,260,352,'↓',{fill:'#D9B36A','font-size':22});
 }
 let sachet={x:356,y:300,home:{x:356,y:300},tilt:0};
 function sceneTree(withSachet){
@@ -340,7 +346,7 @@ function drawSachet(){
 }
 function drawPlaced(){
   decor.forEach((d,i)=>{const g=hot(grp({},art),'orn:'+i,'取下这件装饰');ornSVG(d.k,g,d.x,d.y,1)});
-  if(stage===5){const bursts=[[168,86,'#c69c48'],[352,74,'#a4442f'],[150,214,'#a4442f'],[368,206,'#c69c48'],[182,40,'#a4442f'],[338,300,'#c69c48'],[158,318,'#c69c48']];
+  if(stage===5){const bursts=[[168,86,'#D9B36A'],[352,74,'#C96F4A'],[150,214,'#C96F4A'],[368,206,'#D9B36A'],[182,40,'#C96F4A'],[338,300,'#D9B36A'],[158,318,'#D9B36A']];
     bursts.forEach(([x,y,c])=>{const g=grp({transform:`translate(${x} ${y})`},art);path(g,'M0 -13 V13 M-11 -6.5 L11 6.5 M11 -6.5 L-11 6.5',{stroke:c,'stroke-width':2.2,'stroke-linecap':'round',opacity:.75})});}
 }
 function render(){
@@ -352,17 +358,17 @@ function render(){
   else sceneTree(false);
   applyTurn();ui();bgForStage();
 }
-let rolled=false;function rollIfNeeded(){if(!rolled){rollCrystals();rolled=true}}
+let rolled=false;function rollIfNeeded(){if(!rolled){PALETTE=PALETTES[P.theme]||PALETTES.night;rollCrystals();rolled=true}}
 function bgForStage(){
   const img=$('bgPlate'),veil=$('veil');
-  if(stage===4){img.src='/gesture-christmas-tree/assets/plates/plate2.jpg';img.style.opacity=.5;veil.style.opacity=.35}
-  else if(stage>=5){img.src='/gesture-christmas-tree/assets/plates/plate7.jpg';img.style.opacity=.55;veil.style.opacity=.3}
+  if(stage===4){img.src='/gesture-christmas-tree/assets/plates/plate2.jpg';img.style.opacity=.5;veil.style.opacity=.9}
+  else if(stage>=5){img.src='/gesture-christmas-tree/assets/plates/plate7.jpg';img.style.opacity=.52;veil.style.opacity=.88}
   else{img.style.opacity=0;veil.style.opacity=0}
-  snow(stage>=5);
+  snow(true,stage>=5?26:12);
 }
 /* ---------- ui ---------- */
 function ui(){
-  $('steps').innerHTML=STEPNAMES.map((n,i)=>`<span class="${i===stage?'on':''}">${String(i+1).padStart(2,'0')} ${n}</span>`).join('<span>·</span>');
+  $('steps').innerHTML=STEPNAMES.map((n,i)=>`<span class="${i===stage?'on':''}"><i>${String(i+1).padStart(2,'0')}</i>${n}</span>`).join('<span class="sep">·</span>');
   $('capTitle').textContent=STEPS[stage][0];
   $('capHint').textContent=STEPS[stage][1];
   const c=$('controls');c.innerHTML='';
@@ -409,10 +415,10 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show')
 $('customBtn').onclick=()=>{$('fTo').value=P.to;$('fFrom').value=P.from;$('fMsg').value=P.msg;$('fTheme').value=P.theme;$('editor').showModal()};
 $('cancelBtn').onclick=()=>$('editor').close();
 $('applyBtn').onclick=()=>{P={to:$('fTo').value||DEF.to,from:$('fFrom').value||DEF.from,msg:$('fMsg').value||DEF.msg,theme:$('fTheme').value};
-  applyTheme();fillLetter();const link=location.origin+location.pathname+'#'+btoa(unescape(encodeURIComponent(JSON.stringify(P))));
+  applyTheme();fillLetter();render();const link=location.origin+location.pathname+'#'+btoa(unescape(encodeURIComponent(JSON.stringify(P))));
   (navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>toast('专属链接已复制，去送给那个人吧')).catch(()=>toast('链接已生成在地址栏，复制即可'));
   history.replaceState(null,'','#'+btoa(unescape(encodeURIComponent(JSON.stringify(P)))));$('editor').close();if(stage===6)openLetter()};
-function applyTheme(){document.body.classList.toggle('night',P.theme==='night')}
+function applyTheme(){if(P.theme==='classic')P.theme='frost';if(!PALETTES[P.theme])P.theme='night';document.body.classList.remove('frost','rose');if(P.theme!=='night')document.body.classList.add(P.theme);rolled=false}
 $('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent='声音：'+(soundOn?'开':'关');if(soundOn)play('click')};
 $('resetBtn').onclick=()=>{stage=0;pieceIn=false;water=0;growth=0;decor=[];selected=null;sachet={x:356,y:300,home:{x:356,y:300},tilt:0};rot=0;$('letter').classList.remove('open');render()};
 /* ---------- pointer: drag sachet / ornaments / turn / hot taps ---------- */
@@ -453,8 +459,8 @@ function applyTurn(){const r=rot*Math.PI/180,f=art.querySelector('.planeF'),b=ar
 scene.addEventListener('click',e=>{if(stage===6&&!e.target.closest('[data-action]'))cheer()});
 /* ---------- snow ---------- */
 let snowOn=false;
-function snow(on){const box=$('stageBox');box.querySelectorAll('.flake').forEach(f=>f.remove());snowOn=on;if(!on)return;
-  for(let i=0;i<26;i++){const f=document.createElement('i');f.className='flake';const s=2+Math.random()*3.4;
+function snow(on,count=26){const box=$('stageBox');box.querySelectorAll('.flake').forEach(f=>f.remove());snowOn=on;if(!on)return;
+  for(let i=0;i<count;i++){const f=document.createElement('i');f.className='flake';const s=2+Math.random()*3.4;
     f.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${5+Math.random()*6}s;animation-delay:${-Math.random()*8}s;opacity:${.35+Math.random()*.5}`;box.appendChild(f)}}
 applyTheme();fillLetter();render();
 </script>
